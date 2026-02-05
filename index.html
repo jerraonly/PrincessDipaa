@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Princess Dipa Cantik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&family=Chewy&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493, #ffc0cb);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* KOTAK UTAMA (PERTAMA) - LEBIH KECIL */
+        .main-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 40px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.5);
+            border: 10px solid #ff69b4;
+            border-image: linear-gradient(45deg, #ff69b4, #ff1493, #ffb6c1) 1;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 800px;
+            backdrop-filter: blur(5px);
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 35px 35px;
+            animation: sparkle 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes sparkle {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* HIASAN ATAS FONT YANG BAGUS */
+        .title-decoration {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 15px 0;
+        }
+
+        .title-wrapper {
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .ribbon-left, .ribbon-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3.2rem;
+            color: #ff1493;
+            animation: ribbonSwing 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(255, 20, 147, 0.5));
+        }
+
+        .ribbon-left {
+            left: -15px;
+            animation-delay: 0.2s;
+        }
+
+        .ribbon-right {
+            right: -15px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes ribbonSwing {
+            0%, 100% { transform: translateY(-50%) rotate(-10deg); }
+            50% { transform: translateY(-50%) rotate(10deg); }
+        }
+
+        .sparkle-top {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            color: gold;
+            animation: sparkleSpin 2s linear infinite;
+        }
+
+        @keyframes sparkleSpin {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #ff1493;
+            text-shadow: 
+                3px 3px 0 #ffb6c1,
+                6px 6px 0 rgba(255, 20, 147, 0.3),
+                0 0 30px rgba(255, 105, 180, 0.8);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite alternate, colorShift 4s infinite alternate;
+            line-height: 1.1;
+            position: relative;
+            z-index: 3;
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ff0080);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 8px 25px;
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-10px) scale(1.02); }
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(20deg); }
+        }
+
+        .title-border {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            filter: blur(12px);
+            z-index: 2;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .subtitle {
+            font-family: 'Chewy', cursive;
+            font-size: 2.2rem;
+            color: #ff69b4;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+            letter-spacing: 1px;
+            animation: subtitleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes subtitleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .decoration {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .icon {
+            font-size: 3rem;
+            color: #ff1493;
+            background: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+            animation: float 3s ease-in-out infinite;
+            border: 4px solid #ffb6c1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .icon:hover {
+            transform: scale(1.15) rotate(10deg);
+            background: #ff69b4;
+            color: white;
+        }
+
+        .icon:nth-child(1) { animation-delay: 0s; }
+        .icon:nth-child(2) { animation-delay: 0.3s; }
+        .icon:nth-child(3) { animation-delay: 0.6s; }
+        .icon:nth-child(4) { animation-delay: 0.9s; }
+        .icon:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+
+        /* KOTAK PESAN (KEDUA) - LEBIH KOMPAK */
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 35px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+            border: 8px solid #ff69b4;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 10px;
+        }
+
+        .message-box h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 0 #ffb6c1;
+        }
+
+        .message {
+            font-family: 'Chewy', cursive;
+            font-size: 1.6rem;
+            line-height: 1.7;
+            color: #ff1493;
+            background: linear-gradient(45deg, #fff0f5, #ffe4ec);
+            padding: 25px;
+            border-radius: 25px;
+            border-left: 8px solid #ff69b4;
+            text-align: left;
+            margin: 15px 0;
+        }
+
+        .message ul {
+            list-style-type: none;
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .message li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .highlight {
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 #ffb6c1;
+        }
+
+        .fun-text {
+            color: #ff69b4;
+            font-style: italic;
+            display: inline-block;
+            animation: funText 2s infinite alternate;
+        }
+
+        @keyframes funText {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.05) rotate(2deg); }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #ff1493;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.5);
+            animation: pulse 2s infinite;
+            border: 3px solid white;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .scroll-indicator:hover {
+            background: #ff69b4;
+            transform: scale(1.15);
+            opacity: 1;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 4px 4px rgba(255, 20, 147, 0.5));
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise linear infinite;
+            box-shadow: inset 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes rise {
+            to {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(15px);
+            }
+        }
+
+        .crown-section {
+            margin-bottom: 25px;
+        }
+
+        .crown {
+            font-size: 4rem;
+            color: gold;
+            text-shadow: 
+                0 0 15px orange,
+                0 0 30px gold,
+                0 0 45px rgba(255, 165, 0, 0.5);
+            margin-bottom: 15px;
+            animation: crownGlow 1.5s infinite alternate, crownFloat 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes crownGlow {
+            0% { filter: drop-shadow(0 0 4px gold); }
+            100% { filter: drop-shadow(0 0 25px gold) brightness(1.2); }
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .princess-image {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4, #ff1493);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 10px solid white;
+            box-shadow: 
+                0 0 30px #ff1493,
+                inset 0 0 30px rgba(255, 255, 255, 0.8);
+            animation: rotate 15s linear infinite, imageGlow 2s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes imageGlow {
+            0% { box-shadow: 0 0 25px #ff1493, inset 0 0 25px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 0 45px #ff1493, inset 0 0 45px rgba(255, 255, 255, 0.9); }
+        }
+
+        .princess-image::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite reverse;
+        }
+
+        .princess-image i {
+            font-size: 5.5rem;
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.8);
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .footer {
+            color: white;
+            font-family: 'Chewy', cursive;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            text-shadow: 
+                2px 2px 0 #ff1493,
+                3px 3px 0 rgba(255, 20, 147, 0.3);
+            padding: 15px 30px;
+            background: linear-gradient(45deg, rgba(255, 20, 147, 0.85), rgba(255, 105, 180, 0.85));
+            border-radius: 25px;
+            display: inline-block;
+            animation: footerGlow 2s ease-in-out infinite alternate;
+            border: 4px solid white;
+        }
+
+        @keyframes footerGlow {
+            0% { box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4); }
+            100% { box-shadow: 0 12px 35px rgba(255, 20, 147, 0.6); }
+        }
+
+        /* SPASI ANTAR ELEMEN UNTUK BACKGROUND LEBIH TERLIHAT */
+        .spacer {
+            height: 30px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .title { 
+                font-size: 3.2rem; 
+                padding: 6px 20px;
+            }
+            .ribbon-left, .ribbon-right { font-size: 2.2rem; }
+            .sparkle-top { font-size: 2rem; top: -25px; }
+            .subtitle { font-size: 1.8rem; }
+            .icon { 
+                font-size: 2.5rem; 
+                width: 60px; 
+                height: 60px; 
+            }
+            .crown { font-size: 3rem; }
+            .princess-image { 
+                width: 140px; 
+                height: 140px; 
+            }
+            .princess-image i { font-size: 4.5rem; }
+            .footer { font-size: 1.3rem; padding: 12px 25px; }
+            .message-box {
+                padding: 25px;
+            }
+            .message {
+                font-size: 1.4rem;
+                padding: 20px;
+            }
+            .message-box h2 {
+                font-size: 2rem;
+            }
+            .main-card {
+                padding: 40px 25px;
+                border-radius: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title { 
+                font-size: 2.8rem; 
+            }
+            .subtitle { font-size: 1.6rem; }
+            .message-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bubbles" id="bubbles"></div>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="scroll-indicator" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+    
+    <div class="container">
+        <!-- KOTAK PERTAMA (UTAMA) -->
+        <div class="main-card">
+            <div class="crown-section">
+                <div class="crown">
+                    <i class="fas fa-crown"></i>
+                </div>
+            </div>
+            
+            <div class="princess-image">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <div class="title-decoration">
+                <div class="sparkle-top">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div class="title-border"></div>
+                <div class="title-wrapper">
+                    <div class="ribbon-left">
+                        <i class="fas fa-ribbon"></i>
+                    </div>
+                    <h1 class="title">Princesss Dipaa</h1>
+                    <div class="ribbon-right">
+                        <i class="fas fa-ribbon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="subtitle">Princes Cantik Lucu Imut Baik </p>
+            
+            <div class="decoration">
+                <div class="icon"><i class="fas fa-star"></i></div>
+                <div class="icon"><i class="fas fa-heart"></i></div>
+                <div class="icon"><i class="fas fa-gem"></i></div>
+                <div class="icon"><i class="fas fa-sparkles"></i></div>
+                <div class="icon"><i class="fas fa-butterfly"></i></div>
+            </div>
+            
+            <div class="footer">
+                <i class="fas fa-heart"></i> Dibuat Untuk Princess Dipa Cantikk<i class="fas fa-heart"></i>
+            </div>
+        </div>
+
+        <!-- SPASI UNTUK BACKGROUND LEBIH TERLIHAT -->
+        <div class="spacer"></div>
+
+        <!-- KOTAK KEDUA (PESAN) - SATU-SATUNYA KOTAK TAMBAHAN -->
+        <div class="message-box">
+            <h2><i class="fas fa-envelope"></i> Message For Princess Dipa</h2>
+            
+            <div class="message">
+                <p>✨ <span class="highlight">Princess jangan lupa jaga kesehatan</span> jaga pola makannya, <span class="highlight">makan yang banyaaa banyaaa</span>, <span class="highlight">jangan begadang</span>!</p>
+                
+                <p>👑 <span class="highlight">Princess jangan nakall jugaaa huuuu....</span> jangan lupa doakan aku juga disetiap saat hahaha 😊</p>
+                
+                <p>💖 <span class="highlight">Princesss jangan sedihhh sedihhh okeyyy?</span> If Princess have a problem Princess can tell to me okeyyy? <span class="highlight">Jangan dipendam sendiri gaa baikk...</span></p>
+                
+                <p>🌟 <span class="highlight">Semangat terus buat Princess yakkk!</span> Princesss tuuu auranya sangat berwarna banget bisa membawa kebahagiaan, senyuman untuk orang lain ✨</p>
+                
+                <p>🕌 <span class="highlight">Jangan lupa juga ibadah tepat waktu</span>, rajin belajar semangat belajarnya juga buat persiapan kuliah, <span class="fun-text">asekkkk anak S.Kom nih ahhahahaa</span> 🎓</p>
+            </div>
+            
+            <div class="message">
+                <p>💕 <span class="highlight">Princess Dipa Cantik, Lucu, Imut, Baik,</span> apalagi yaaa.... emmm <span class="fun-text">sempurna dahh like a princess hahaha reall</span> 👑</p>
+                
+                <p>😂 <span class="fun-text">Emanng Princess sihhh,</span> Princess yang suka <span class="fun-text">tengilll wleeeeeeeeee</span> 😝</p>
+                
+                <p>🎶 <span class="fun-text">Nyenyenyenyeeeeee, wleeeeeeeeeee</span> 🎵💫</p>
+            </div>
+
+            <div class="message">
+                <p>🎀 Princess selalu ingat yaa:</p>
+                <ul>
+                    <li><i class="fas fa-heartbeat" style="color: #ff1493;"></i> Kesehatan nomor satu!</li>
+                    <li><i class="fas fa-utensils" style="color: #ff69b4;"></i> Makan teratur dan banyak!</li>
+                    <li><i class="fas fa-moon" style="color: #8a2be2;"></i> Tidur cukup, jangan begadang!</li>
+                    <li><i class="fas fa-hands-praying" style="color: #32cd32;"></i> Ibadah tepat waktu!</li>
+                    <li><i class="fas fa-graduation-cap" style="color: #ffd700;"></i> Semangat belajar buat kuliah!</li>
+                    <li><i class="fas fa-face-smile" style="color: #ff69b4;"></i> Selalu bahagia dan jangan sedih!</li>
+                    <li><i class="fas fa-comments" style="color: #ff1493;"></i> Cerita masalah, jangan dipendam!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Membuat hati jatuh dengan variasi
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 35;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Pilih ikon hati berbeda-beda
+                const heartIcons = ['fas fa-heart', 'fas fa-heartbeat', 'fas fa-heart-crack', 'fas fa-heart-circle-plus'];
+                heart.innerHTML = `<i class="${heartIcons[Math.floor(Math.random() * heartIcons.length)]}"></i>`;
+                
+                // Posisi dan animasi acak
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                
+                // Warna acak dalam skema pink
+                const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ff0080', '#ff3399'];
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Membuat gelembung dengan variasi
+        function createBubbles() {
+            const bubblesContainer = document.getElementById('bubbles');
+            const bubbleCount = 25;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Ukuran dan posisi acak
+                const size = Math.random() * 60 + 20;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + 'vw';
+                
+                // Animasi dengan variasi kecepatan
+                bubble.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                bubble.style.animationDelay = Math.random() * 6 + 's';
+                
+                // Efek glow berbeda-beda
+                bubble.style.boxShadow = `inset 0 0 ${size/2}px rgba(255, ${105 + Math.random()*50}, ${180 + Math.random()*50}, 0.3)`;
+                
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+        
+        // Efek interaktif ikon
+        function setupIconInteractions() {
+            const icons = document.querySelectorAll('.icon');
+            icons.forEach(icon => {
+                icon.addEventListener('click', function() {
+                    const originalTransform = this.style.transform;
+                    this.style.transform = 'scale(1.3) rotate(360deg)';
+                    this.style.background = '#ff1493';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.transform = originalTransform;
+                        this.style.background = '';
+                        this.style.color = '';
+                    }, 500);
+                });
+            });
+        }
+        
+        // Efek klik pada teks
+        function setupTextEffects() {
+            const title = document.querySelector('.title');
+            title.addEventListener('click', function() {
+                const originalAnimation = this.style.animation;
+                const originalTransform = this.style.transform;
+                const originalShadow = this.style.textShadow;
+                
+                this.style.animation = 'none';
+                this.style.transform = 'scale(1.08)';
+                this.style.textShadow = '0 0 40px gold, 0 0 60px #ff1493';
+                
+                setTimeout(() => {
+                    this.style.animation = originalAnimation;
+                    this.style.transform = originalTransform;
+                    this.style.textShadow = originalShadow;
+                }, 400);
+            });
+        }
+        
+        // Efek teks fun bergoyang
+        function setupFunTextEffects() {
+            const funTexts = document.querySelectorAll('.fun-text');
+            funTexts.forEach(text => {
+                text.addEventListener('mouseover', function() {
+                    this.style.animation = 'funText 0.5s infinite alternate';
+                });
+                
+                text.addEventListener('mouseout', function() {
+                    this.style.animation = 'funText 2s infinite alternate';
+                });
+            });
+        }
+        
+        // Scroll ke atas
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Tampilkan/sembunyikan scroll indicator
+        function setupScrollIndicator() {
+            const indicator = document.querySelector('.scroll-indicator');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 200) {
+                    indicator.style.opacity = '1';
+                } else {
+                    indicator.style.opacity = '0.7';
+                }
+            });
+        }
+        
+        // Efek ripple sederhana
+        function createRippleEffect(event) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'radial-gradient(circle, rgba(255,255,255,0.7) 0%, transparent 70%)';
+            ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '9999';
+            
+            const size = 40;
+            ripple.style.width = size + 'px';
+            ripple.style.height = size + 'px';
+            ripple.style.left = event.clientX + 'px';
+            ripple.style.top = event.clientY + 'px';
+            
+            document.body.appendChild(ripple);
+            
+            // Animasi ripple
+            ripple.animate([
+                { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                { transform: 'translate(-50%, -50%) scale(8)', opacity: 0 }
+            ], {
+                duration: 600,
+                easing: 'ease-out'
+            });
+            
+            // Hapus setelah animasi selesai
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+        
+        // Inisialisasi semua efek
+        window.onload = function() {
+            createHearts();
+            createBubbles();
+            setupIconInteractions();
+            setupTextEffects();
+            setupFunTextEffects();
+            setupScrollIndicator();
+            
+            // Tambahkan efek ripple pada klik
+            document.addEventListener('click', function(event) {
+                createRippleEffect(event);
+            });
+        };
+    </script>
+</body>
+</html>
